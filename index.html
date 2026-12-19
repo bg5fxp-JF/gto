@@ -57,7 +57,10 @@ summary small{display:block;color:var(--acc);font-size:13px;font-weight:600}
 summary .t{color:var(--mu);font-size:13px;white-space:nowrap}
 details ul{padding:0 14px 12px 32px;color:#d4d4d0;font-size:14px}
 details .note{padding:0 14px 12px;font-size:13px;color:var(--mu);font-style:italic}
-details .demo{margin:0 14px 10px}
+details .demos{margin:0 14px 10px}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.demos>:only-child{grid-column:1/-1;width:70%;justify-self:center}
+.fig{display:block;width:100%;aspect-ratio:160/156;background:#18181b;border-radius:12px}
 .demo{position:relative;aspect-ratio:850/569;border-radius:12px;overflow:hidden;background:#000}
 .demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .demo img+img{animation:flip 2.6s ease-in-out infinite}
@@ -98,7 +101,7 @@ details .demo{margin:0 14px 10px}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 .pm{flex:1;display:flex;flex-direction:column;text-align:center;min-height:0;overflow-y:auto}
 .pm>:first-child{margin-top:auto}.pm>:last-child{margin-bottom:auto}
-#pDemo .demo{width:min(100%,38vh);margin:10px auto 0}
+#pDemo .demos{width:min(100%,58vh);margin:10px auto 0;grid-template-columns:3fr 2fr}
 #pDemo .vid{margin:6px 0 0}
 .kind{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--acc);text-transform:uppercase}
 .pname{font-size:38px;line-height:1.05;margin-top:6px}
@@ -176,6 +179,7 @@ details .demo{margin:0 14px 10px}
 <div id="fin" hidden><h2 class="d">Done.</h2><p id="finTxt"></p><button class="go" id="finBtn">Back</button></div>
 
 <script src="program.js"></script>
+<script src="figures.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
@@ -186,7 +190,8 @@ const dayKey = (dt) => { const z = new Date(dt); z.setMinutes(z.getMinutes() - z
 const monday = (dt) => { const z = new Date(dt); z.setHours(0, 0, 0, 0); z.setDate(z.getDate() - (z.getDay() + 6) % 7); return z; };
 const todayIdx = () => (new Date().getDay() + 6) % 7;
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-const demo = (id, name, eager) => (IMG[id] ? `<div class="demo"><img src="img/${IMG[id]}/0.jpg" alt=""${eager ? '' : ' loading="lazy"'}><img src="img/${IMG[id]}/1.jpg" alt=""${eager ? '' : ' loading="lazy"'}></div>` : '')
+// Drawing first, real photos beside it when we have them, video as the last resort.
+const demo = (id, name, eager) => `<div class="demos">${FIG.svg(id)}${IMG[id] ? `<div class="demo"><img src="img/${IMG[id]}/0.jpg" alt=""${eager ? '' : ' loading="lazy"'}><img src="img/${IMG[id]}/1.jpg" alt=""${eager ? '' : ' loading="lazy"'}></div>` : ''}</div>`
   + `<a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name + ' how to')}" target="_blank" rel="noopener">▶ Watch a video</a>`;
 
 const S = Object.assign({ place: 'home', dur: 60, voice: true, bar: false, start: dayKey(monday(new Date())), done: {}, goal: 79, weights: [[dayKey(new Date()), 70]] }, JSON.parse(localStorage.getItem(KEY) || '{}'));

@@ -2,7 +2,7 @@
 const CACHE = 'gto';
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'index.html', 'program.js', 'manifest.webmanifest', 'icon.png', 'icon-192.png'])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'index.html', 'program.js', 'figures.js', 'manifest.webmanifest', 'icon.png', 'icon-192.png'])));
 });
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
