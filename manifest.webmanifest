@@ -1,1 +1,17 @@
-{"name":"GTO · Ready for anything","short_name":"GTO","start_url":".","display":"standalone","background_color":"#131315","theme_color":"#131315","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{
+  "id": "./",
+  "name": "GTO · Ready for anything",
+  "short_name": "GTO",
+  "description": "Voice-guided training: strength, power, calisthenics, MMA conditioning, mobility.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#131315",
+  "theme_color": "#131315",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
