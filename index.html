@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTO">
+<meta name="theme-color" content="#131315">
+<title>GTO · Ready for anything</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#131315;--card:#1d1d21;--card2:#26262b;--line:#2e2e34;--tx:#f3f3f1;--mu:#9b9ba3;--red:#ef5a3c;--grn:#3ccf8e;--amb:#f5b83d;--acc:var(--red)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font:16px/1.45 Inter,system-ui,-apple-system,sans-serif}
+body{touch-action:manipulation;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.d{font-family:Anton,Impact,sans-serif;letter-spacing:.01em;font-weight:400}
+main{max-width:560px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:52px;line-height:1}
+h1 small{display:block;font:500 15px Inter,sans-serif;color:var(--mu);margin-top:6px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--mu)}
+.pill b{color:var(--tx);font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.wd{background:var(--card);border:1px solid transparent;border-radius:12px;padding:8px 0 7px;text-align:center;font-size:12px;color:var(--mu);position:relative}
+.wd b{display:block;font-size:14px;color:var(--tx);font-weight:600}
+.wd.sel{background:var(--card2);border-color:var(--acc)}
+.wd.today b{color:var(--acc)}
+.wd i{display:block;width:6px;height:6px;border-radius:9px;margin:5px auto 0;background:var(--line)}
+.wd.done i{background:var(--grn)}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;margin-bottom:10px}
+.seg button{flex:1;padding:10px 0;border-radius:9px;font-weight:600;font-size:15px;color:var(--mu)}
+.seg button.on{background:var(--card2);color:var(--tx);box-shadow:inset 0 -2px 0 var(--acc)}
+.sess{margin:22px 0 8px}
+.sess .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.tag.High{background:#ef5a3c26;color:var(--red)}.tag.Medium{background:#f5b83d26;color:var(--amb)}.tag.Low{background:#3ccf8e26;color:var(--grn)}
+.sess h2{font-size:40px;line-height:1.05}
+.sess p{color:var(--mu);margin-top:4px}
+.phase{background:var(--card);border-left:3px solid var(--acc);border-radius:10px;padding:10px 12px;margin:14px 0;font-size:14px;color:var(--mu)}
+.phase b{color:var(--tx)}
+.blk{margin-top:22px}
+.blk h3{font-size:28px;display:flex;align-items:baseline;gap:8px}
+.blk h3 em{font-style:normal;color:var(--acc)}
+.blk h3 span{font:500 13px Inter,sans-serif;color:var(--mu)}
+.blk>p{color:var(--mu);font-size:14px;margin:2px 0 8px}
+details{background:var(--card);border-radius:12px;margin-bottom:6px}
+summary{list-style:none;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:600}
+summary small{display:block;color:var(--acc);font-size:13px;font-weight:600}
+summary .t{color:var(--mu);font-size:13px;white-space:nowrap}
+details ul{padding:0 14px 12px 32px;color:#d4d4d0;font-size:14px}
+details .note{padding:0 14px 12px;font-size:13px;color:var(--mu);font-style:italic}
+.how{margin-top:30px}
+.how summary{font-weight:700}
+.how div{padding:0 14px 14px;font-size:14px;color:#d4d4d0}
+.how div p{margin-top:8px}
+.how b{color:var(--tx)}
+.set{display:flex;gap:8px;margin-top:14px}
+.set button{flex:1;background:var(--card);border-radius:12px;padding:12px;font-size:14px;color:var(--mu)}
+.startbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.go{display:block;width:100%;max-width:528px;margin:0 auto;background:var(--acc);color:#fff;border-radius:16px;padding:16px;font:24px Anton,Impact,sans-serif;letter-spacing:.03em}
+/* player */
+#pl{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));z-index:9}
+#pl[hidden],#fin[hidden]{display:none}
+#pl.k-rest{--acc:var(--grn)}#pl.k-prep{--acc:var(--amb)}
+.ptop{display:flex;align-items:center;gap:12px;color:var(--mu);font-size:14px}
+.ptop .x{width:40px;height:40px;border-radius:99px;background:var(--card);font-size:18px}
+.ptop .r{margin-left:auto;text-align:right}
+.bar{height:4px;background:var(--card2);border-radius:4px;margin:12px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.pm{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:0}
+.kind{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--acc);text-transform:uppercase}
+.pname{font-size:38px;line-height:1.05;margin-top:6px}
+.side{font-weight:700;color:var(--acc);margin-top:4px;min-height:1px}
+.tgt{color:var(--tx);font-weight:600;margin-top:6px;font-size:17px}
+.time{font-size:min(36vw,170px);line-height:1;color:var(--acc);margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.cues{list-style:none;color:#cfcfcb;font-size:15px}
+.cues li{margin-top:4px}
+.pnote{color:var(--mu);font-size:13px;font-style:italic;margin-top:8px}
+.next{background:var(--card);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--mu);margin-bottom:14px;min-height:44px}
+.next b{color:var(--tx)}
+.ctl{display:flex;justify-content:center;align-items:center;gap:26px}
+.ctl button{width:64px;height:64px;border-radius:99px;background:var(--card);display:grid;place-items:center}
+.ctl button.big{width:84px;height:84px;background:var(--acc)}
+.ctl svg{width:26px;height:26px;fill:currentColor}
+.ctl .big svg{width:34px;height:34px;fill:#fff}
+#fin{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;z-index:10}
+#fin h2{font-size:56px}
+#fin p{color:var(--mu);margin:8px 0 28px}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="d">GTO<small>Ready for anything. Strong, explosive, agile, mobile.</small></h1>
+  <div class="meta" id="meta"></div>
+  <div class="week" id="week"></div>
+  <div class="seg" id="place"></div>
+  <div class="seg" id="dur"></div>
+  <section class="sess" id="sess"></section>
+  <div id="blocks"></div>
+  <details class="how">
+    <summary>How this plan works</summary>
+    <div>
+      <p><b>Every day counts.</b> Six training days and a Sunday restore. Busy day? Do the 30-minute version. Never zero.</p>
+      <p><b>Hard / easy rhythm.</b> High days (Mon, Thu, Sat) hit jumps, heavy legs and conditioning. Medium days (Tue, Fri) are upper body, so your legs recover. Low days (Wed, Sun) are flow, easy cardio and flexibility. They still train you while you recover.</p>
+      <p><b>Same order every session.</b> Warm-up, then power while you're fresh, then strength, then conditioning or armour, then cooldown.</p>
+      <p><b>Three qualities.</b> Power: fast, low reps, full rest. Strength: heavier, fewer reps. Hypertrophy (muscle growth): 8–15 reps taken close to failure. You get all three every week, plus agility, combat conditioning and mobility.</p>
+      <p><b>4-week waves.</b> Build, Push, Peak, then Deload with one round less. The ups and downs are how you keep progressing without burning out.</p>
+      <p><b>Picking weights.</b> The last 2 reps should be hard but clean. Hit the top of the rep range on every set, then go heavier next time. With the EzBar, stack another band or use a thicker one.</p>
+      <p><b>During a session.</b> Finished your reps early? Tap skip to go to rest. Turn off silent mode and turn the volume up for the voice. The screen stays awake.</p>
+    </div>
+  </details>
+  <div class="set">
+    <button id="voiceBtn"></button>
+    <button id="cycleBtn">Restart at week 1</button>
+  </div>
+</main>
+<div class="startbar"><button class="go" id="goBtn"></button></div>
+
+<div id="pl" hidden>
+  <div class="ptop"><button class="x" id="xBtn" aria-label="Exit">✕</button><div id="pBlock"></div><div class="r" id="pRound"></div></div>
+  <div class="bar"><i id="pProg"></i></div>
+  <div class="pm">
+    <div class="kind" id="pKind"></div>
+    <div class="pname d" id="pName"></div>
+    <div class="side" id="pSide"></div>
+    <div class="tgt" id="pTgt"></div>
+    <div class="time d" id="pTime"></div>
+    <ul class="cues" id="pCues"></ul>
+    <p class="pnote" id="pNote"></p>
+  </div>
+  <div class="next" id="pNext"></div>
+  <div class="ctl">
+    <button id="bPrev" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button id="bPause" class="big" aria-label="Pause"></button>
+    <button id="bNext" aria-label="Skip"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div>
+</div>
+<div id="fin" hidden><h2 class="d">Done.</h2><p id="finTxt"></p><button class="go" id="finBtn">Back</button></div>
+
+<script src="program.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
+const PLACES = [['home', 'Home'], ['park', 'Park'], ['gym', 'Gym']];
+const KEY = 'gto-v1';
+const dayKey = (dt) => { const z = new Date(dt); z.setMinutes(z.getMinutes() - z.getTimezoneOffset()); return z.toISOString().slice(0, 10); };
+const monday = (dt) => { const z = new Date(dt); z.setHours(0, 0, 0, 0); z.setDate(z.getDate() - (z.getDay() + 6) % 7); return z; };
+const todayIdx = () => (new Date().getDay() + 6) % 7;
+const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+const S = Object.assign({ place: 'home', dur: 60, voice: true, start: dayKey(monday(new Date())), done: {} }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+let sel = todayIdx();
+
+function phase() {
+  const weeks = Math.floor((monday(new Date()) - new Date(S.start + 'T00:00')) / 6048e5);
+  const w = Math.max(0, weeks);
+  return { i: w % 4, week: (w % 4) + 1, cycle: Math.floor(w / 4) + 1 };
+}
+function streak() {
+  const d = new Date(); let n = 0;
+  if (!S.done[dayKey(d)]) d.setDate(d.getDate() - 1);
+  while (S.done[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+function renderHome() {
+  const ph = phase(), P = PHASES[ph.i], day = DAYS[sel];
+  const { blocks, total } = build(day, S.place, S.dur, ph.i === 3);
+  $('meta').innerHTML = `<span class="pill">Week <b>${ph.week}</b>/4 · <b>${P.n}</b></span><span class="pill">Streak <b>${streak()}</b> day${streak() === 1 ? '' : 's'}</span><span class="pill">Cycle <b>${ph.cycle}</b></span>`;
+  const mon = monday(new Date());
+  $('week').innerHTML = DAYS.map((d, i) => {
+    const dt = new Date(mon); dt.setDate(mon.getDate() + i);
+    const cls = ['wd', i === sel && 'sel', i === todayIdx() && 'today', S.done[dayKey(dt)] && 'done'].filter(Boolean).join(' ');
+    return `<button class="${cls}" data-i="${i}"><b>${d.d}</b>${d.tag}<i></i></button>`;
+  }).join('');
+  $('place').innerHTML = PLACES.map(([k, n]) => `<button class="${S.place === k ? 'on' : ''}" data-p="${k}">${n}</button>`).join('');
+  $('dur').innerHTML = DURS.map((m) => `<button class="${S.dur === m ? 'on' : ''}" data-m="${m}">${m} min</button>`).join('');
+  $('sess').innerHTML = `<span class="tag ${day.tag}">${day.tag} · ${day.d}${sel === todayIdx() ? ' · today' : ''}</span><h2 class="d">${day.name}</h2><p>${day.focus}</p><div class="phase"><b>${P.n} week.</b> ${P.tip}</div>`;
+  $('blocks').innerHTML = blocks.map((b, bi) => `<div class="blk"><h3 class="d"><em>${String.fromCharCode(65 + bi)}</em>${b.t}<span>${b.R > 1 ? b.R + ' rounds' : ''}</span></h3><p>${b.sub || ''}</p>${b.items.map((it) => {
+    const e = resolve(it[0], S.place);
+    return `<details><summary><div><b>${e.n}</b><small>${it[3] || ''}${e.s ? (it[3] ? ' · ' : '') + 'each side' : ''}</small></div><span class="t">${it[1]} s</span></summary><ul>${e.c.map((c) => `<li>${c}</li>`).join('')}</ul>${e.w ? `<p class="note">${e.w}</p>` : ''}</details>`;
+  }).join('')}</div>`).join('');
+  $('goBtn').textContent = `Start · ${Math.round(total / 60)} min`;
+  $('voiceBtn').textContent = `Voice: ${S.voice ? 'on' : 'off'}`;
+}
+
+$('week').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; renderHome(); } };
+$('place').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) { S.place = b.dataset.p; save(); renderHome(); } };
+$('dur').onclick = (e) => { const b = e.target.closest('[data-m]'); if (b) { S.dur = +b.dataset.m; save(); renderHome(); } };
+$('voiceBtn').onclick = () => { S.voice = !S.voice; save(); renderHome(); };
+$('cycleBtn').onclick = () => { if (confirm('Restart the 4-week wave at week 1 (Build)?')) { S.start = dayKey(monday(new Date())); save(); renderHome(); } };
+
+// ---------- audio ----------
+let ac, voice;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'));
+  voice = vs.find((v) => /Daniel|Google UK English Male/.test(v.name)) || vs.find((v) => v.lang === 'en-GB') || vs[0];
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(t, cut) {
+  if (!S.voice || !t || !window.speechSynthesis) return;
+  if (cut) speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  if (voice) u.voice = voice;
+  u.rate = 1.05;
+  speechSynthesis.speak(u);
+}
+function beep(f, ms) {
+  if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.frequency.value = f;
+  g.gain.setValueAtTime(0.3, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + ms / 1000);
+  o.connect(g).connect(ac.destination);
+  o.start(t); o.stop(t + ms / 1000 + 0.02);
+}
+
+// ---------- player ----------
+let P = null, lock = null;
+const wake = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch {} };
+document.addEventListener('visibilitychange', () => { if (P && document.visibilityState === 'visible') wake(); });
+
+$('goBtn').onclick = () => {
+  if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  ac.resume();
+  const ph = phase();
+  const r = build(DAYS[sel], S.place, S.dur, ph.i === 3);
+  P = { ...r, day: DAYS[sel], i: 0, paused: false, end: 0, rem: 0, said: {} };
+  $('pl').hidden = false;
+  wake();
+  enter(0);
+  P.timer = setInterval(tick, 200);
+};
+
+function enter(i) {
+  P.i = i;
+  const x = P.tl[i];
+  P.end = Date.now() + x.d * 1000;
+  P.said = {};
+  P.paused = false;
+  renderPlayer();
+  say(x.say, true);
+}
+
+function renderPlayer() {
+  const x = P.tl[P.i];
+  const show = x.k === 'work' ? x : x.next;
+  $('pl').className = 'k-' + x.k;
+  $('pBlock').textContent = x.letter ? `${x.letter} · ${x.block}` : '';
+  $('pRound').textContent = x.k === 'work' && x.rounds > 1 ? `Round ${x.round}/${x.rounds}` : '';
+  $('pKind').textContent = x.k === 'work' ? 'Work' : x.k === 'prep' ? `Section ${x.letter}` : `${x.name} · next up`;
+  $('pName').textContent = x.k === 'work' ? x.name : x.k === 'prep' ? x.name : show ? show.name : '';
+  $('pSide').textContent = x.k === 'prep' ? (x.sub || '') : show?.side || '';
+  $('pTgt').textContent = x.k === 'prep' ? (x.rounds > 1 ? `${x.rounds} rounds` : '') : show?.target || '';
+  $('pCues').innerHTML = x.k === 'prep' ? '' : (show?.cues || []).map((c) => `<li>${c}</li>`).join('');
+  $('pNote').textContent = x.k === 'work' ? x.w || '' : '';
+  const nx = x.k === 'work' ? P.tl.slice(P.i + 1).find((y) => y.k === 'work') : null;
+  $('pNext').innerHTML = x.k === 'work' ? (nx ? `Next: <b>${nx.name}</b>${nx.side ? ' · ' + nx.side : ''}` : 'Last one. Finish strong.') : x.k === 'prep' ? `First: <b>${show?.name || ''}</b>` : 'Get set up for this one.';
+  $('bPause').innerHTML = P.paused ? ICON_PLAY : ICON_PAUSE;
+  paint();
+}
+
+function left() { return Math.max(0, Math.ceil(((P.paused ? P.rem : P.end - Date.now())) / 1000)); }
+function paint() {
+  $('pTime').textContent = fmt(left());
+  const done = P.tl.slice(0, P.i).reduce((s, y) => s + y.d, 0) + (P.tl[P.i].d - left());
+  $('pProg').style.width = (100 * done / P.total) + '%';
+}
+
+function tick() {
+  if (!P || P.paused) return;
+  const x = P.tl[P.i];
+  if (Date.now() >= P.end) return advance();
+  const l = left();
+  if (!P.said[l]) {
+    P.said[l] = 1;
+    if (l <= 3) { beep(660, 120); say(String(l), true); }
+    else if (x.k === 'work' && x.d >= 40 && l === Math.round(x.d / 2)) say('Halfway.');
+    else if (x.k === 'work' && x.d >= 30 && l === 10) say('Ten seconds.');
+  }
+  paint();
+}
+
+function advance() {
+  let over = Date.now() - P.end, i = P.i + 1;
+  while (i < P.tl.length && over >= P.tl[i].d * 1000) { over -= P.tl[i].d * 1000; i++; }
+  if (i >= P.tl.length) return finish(true);
+  beep(P.tl[i].k === 'work' ? 1320 : 990, 300);
+  enter(i);
+  P.end -= over;
+}
+
+$('bPause').onclick = () => {
+  if (P.paused) { P.end = Date.now() + P.rem; P.paused = false; say('Go.'); }
+  else { P.rem = P.end - Date.now(); P.paused = true; say('Paused.', true); }
+  renderPlayer();
+};
+$('bNext').onclick = () => { if (P.i + 1 >= P.tl.length) finish(true); else enter(P.i + 1); };
+$('bPrev').onclick = () => { const x = P.tl[P.i]; enter(x.d - left() > 3 || P.i === 0 ? P.i : P.i - 1); };
+$('xBtn').onclick = () => { if (confirm('End this session?')) finish(P.i / P.tl.length >= 0.8); };
+
+function finish(complete) {
+  clearInterval(P.timer);
+  speechSynthesis?.cancel();
+  lock?.release?.(); lock = null;
+  $('pl').hidden = true;
+  if (complete) {
+    S.done[dayKey(new Date())] = P.day.d; save();
+    say('Session complete. Good work.');
+    $('finTxt').textContent = `${P.day.name} complete. Streak: ${streak()} day${streak() === 1 ? '' : 's'}.`;
+    $('fin').hidden = false;
+  }
+  P = null;
+  renderHome();
+}
+$('finBtn').onclick = () => { $('fin').hidden = true; };
+
+renderHome();
+</script>
+</body>
+</html>
