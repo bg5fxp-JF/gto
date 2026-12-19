@@ -64,6 +64,17 @@ details .note{padding:0 14px 12px;font-size:13px;color:var(--mu);font-style:ital
 .how b{color:var(--tx)}
 .set{display:flex;gap:8px;margin-top:14px}
 .set button{flex:1;background:var(--card);border-radius:12px;padding:12px;font-size:14px;color:var(--mu)}
+.hint{font-size:13px;color:var(--mu);margin-top:8px}
+.wt{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.wt .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wt .kg{font-size:28px}
+.wt .kg small{font:500 13px Inter,sans-serif;color:var(--mu);margin-left:6px}
+.wt .pb{height:6px;background:var(--card2);border-radius:6px;margin:8px 0;overflow:hidden}
+.wt .pb i{display:block;height:100%;background:var(--grn)}
+.wt p{font-size:13px;color:var(--mu)}
+.wt form{display:flex;gap:8px}
+.wt input{width:84px;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:15px;padding:6px 10px}
+.wt button{background:var(--card2);border-radius:10px;padding:6px 14px;font-weight:600;font-size:14px}
 .startbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
 .go{display:block;width:100%;max-width:528px;margin:0 auto;background:var(--acc);color:#fff;border-radius:16px;padding:16px;font:24px Anton,Impact,sans-serif;letter-spacing:.03em}
 /* player */
@@ -98,8 +109,9 @@ details .note{padding:0 14px 12px;font-size:13px;color:var(--mu);font-style:ital
 </head>
 <body>
 <main>
-  <h1 class="d">GTO<small>Ready for anything. Strong, explosive, agile, mobile.</small></h1>
+  <h1 class="d">GTO<small>Ready for anything. Strong, explosive, agile, flexible, fight-ready.</small></h1>
   <div class="meta" id="meta"></div>
+  <section class="wt" id="wt"></section>
   <div class="week" id="week"></div>
   <div class="seg" id="place"></div>
   <div class="seg" id="dur"></div>
@@ -111,16 +123,19 @@ details .note{padding:0 14px 12px;font-size:13px;color:var(--mu);font-style:ital
       <p><b>Every day counts.</b> Six training days and a Sunday restore. Busy day? Do the 30-minute version. Never zero.</p>
       <p><b>Hard / easy rhythm.</b> High days (Mon, Thu, Sat) hit jumps, heavy legs and conditioning. Medium days (Tue, Fri) are upper body, so your legs recover. Low days (Wed, Sun) are flow, easy cardio and flexibility. They still train you while you recover.</p>
       <p><b>Same order every session.</b> Warm-up, then power while you're fresh, then strength, then conditioning or armour, then cooldown.</p>
-      <p><b>Three qualities.</b> Power: fast, low reps, full rest. Strength: heavier, fewer reps. Hypertrophy (muscle growth): 8–15 reps taken close to failure. You get all three every week, plus agility, combat conditioning and mobility.</p>
+      <p><b>What you're building.</b> Power: fast, low reps, full rest. Strength: heavier, fewer reps. Hypertrophy (muscle growth): 6–15 reps taken close to failure, every muscle twice a week. Calisthenics: handstand and L-sit practice three times a week, with pull-ups, dips, pistols and planche push-ups as main lifts. MMA: shadow rounds with kicks and level changes, sprawls, shots, stand-ups, neck work. Flexibility: splits, straddle and bridges for kicks and grappling.</p>
+      <p><b>Fuel: 70 → 78–80 kg.</b> Muscle needs a small surplus. Eat about 300 kcal a day above maintenance (roughly 3,000+ kcal for you; let the scale steer). Protein 1.6–2.2 g per kg: about 130–160 g a day over 3–4 meals. Aim for +0.5 to 1 kg a month. Slower: eat more. Faster: it's mostly fat. Sleep 8 hours. Creatine monohydrate, 3–5 g a day, is the one supplement with strong evidence. At that pace, the goal takes about a year. Consistency is the whole game.</p>
       <p><b>4-week waves.</b> Build, Push, Peak, then Deload with one round less. The ups and downs are how you keep progressing without burning out.</p>
       <p><b>Picking weights.</b> The last 2 reps should be hard but clean. Hit the top of the rep range on every set, then go heavier next time. With the EzBar, stack another band or use a thicker one.</p>
       <p><b>During a session.</b> Finished your reps early? Tap skip to go to rest. Turn off silent mode and turn the volume up for the voice. The screen stays awake.</p>
     </div>
   </details>
   <div class="set">
+    <button id="barBtn"></button>
     <button id="voiceBtn"></button>
-    <button id="cycleBtn">Restart at week 1</button>
+    <button id="cycleBtn">Restart week 1</button>
   </div>
+  <p class="hint" id="barHint"></p>
 </main>
 <div class="startbar"><button class="go" id="goBtn"></button></div>
 
@@ -157,7 +172,7 @@ const monday = (dt) => { const z = new Date(dt); z.setHours(0, 0, 0, 0); z.setDa
 const todayIdx = () => (new Date().getDay() + 6) % 7;
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-const S = Object.assign({ place: 'home', dur: 60, voice: true, start: dayKey(monday(new Date())), done: {} }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const S = Object.assign({ place: 'home', dur: 60, voice: true, bar: false, start: dayKey(monday(new Date())), done: {}, goal: 79, weights: [[dayKey(new Date()), 70]] }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 let sel = todayIdx();
 
@@ -173,9 +188,36 @@ function streak() {
   return n;
 }
 
+function renderWeight() {
+  const W = S.weights, [lastDay, kg] = W[W.length - 1], start = W[0][1];
+  const pct = Math.max(0, Math.min(100, 100 * (kg - start) / (S.goal - start)));
+  // monthly rate: compare against the entry nearest 28 days before the latest, needs 14+ days of span
+  const t = (d) => new Date(d + 'T00:00').getTime();
+  const ref = W.reduce((b, w) => Math.abs(t(lastDay) - t(w[0]) - 28 * 864e5) < Math.abs(t(lastDay) - t(b[0]) - 28 * 864e5) ? w : b, W[0]);
+  const days = (t(lastDay) - t(ref[0])) / 864e5;
+  let msg = 'Weigh in once a week: same day, after waking, before eating.';
+  if (kg >= S.goal) msg = 'Goal reached. Eat at maintenance and keep training.';
+  else if (days >= 14) {
+    const rate = (kg - ref[1]) / days * 30, r = (rate >= 0 ? '+' : '') + rate.toFixed(1) + ' kg/month. ';
+    if (rate < 0.4) msg = r + 'Too slow: add about 300 kcal a day.';
+    else if (rate > 1.5) msg = r + 'Too fast, much of it is fat: drop about 200 kcal a day.';
+    else msg = r + `On track for mostly muscle. About ${Math.ceil((S.goal - kg) / rate)} months to go.`;
+  }
+  $('wt').innerHTML = `<div class="row"><div class="kg d">${kg.toFixed(1)}<small>→ ${S.goal} kg</small></div><form id="wForm"><input id="wIn" type="text" inputmode="decimal" placeholder="kg"><button>Log</button></form></div><div class="pb"><i style="width:${pct}%"></i></div><p>${msg}</p>`;
+  $('wForm').onsubmit = (e) => {
+    e.preventDefault();
+    const v = parseFloat($('wIn').value);
+    if (!(v > 30 && v < 200)) return;
+    const today = dayKey(new Date());
+    S.weights = S.weights.filter((w) => w[0] !== today).concat([[today, v]]);
+    save(); renderWeight();
+  };
+}
+
 function renderHome() {
   const ph = phase(), P = PHASES[ph.i], day = DAYS[sel];
-  const { blocks, total } = build(day, S.place, S.dur, ph.i === 3);
+  const { blocks, total } = build(day, S.place, S.dur, ph.i === 3, S.bar);
+  renderWeight();
   $('meta').innerHTML = `<span class="pill">Week <b>${ph.week}</b>/4 · <b>${P.n}</b></span><span class="pill">Streak <b>${streak()}</b> day${streak() === 1 ? '' : 's'}</span><span class="pill">Cycle <b>${ph.cycle}</b></span>`;
   const mon = monday(new Date());
   $('week').innerHTML = DAYS.map((d, i) => {
@@ -187,17 +229,21 @@ function renderHome() {
   $('dur').innerHTML = DURS.map((m) => `<button class="${S.dur === m ? 'on' : ''}" data-m="${m}">${m} min</button>`).join('');
   $('sess').innerHTML = `<span class="tag ${day.tag}">${day.tag} · ${day.d}${sel === todayIdx() ? ' · today' : ''}</span><h2 class="d">${day.name}</h2><p>${day.focus}</p><div class="phase"><b>${P.n} week.</b> ${P.tip}</div>`;
   $('blocks').innerHTML = blocks.map((b, bi) => `<div class="blk"><h3 class="d"><em>${String.fromCharCode(65 + bi)}</em>${b.t}<span>${b.R > 1 ? b.R + ' rounds' : ''}</span></h3><p>${b.sub || ''}</p>${b.items.map((it) => {
-    const e = resolve(it[0], S.place);
-    return `<details><summary><div><b>${e.n}</b><small>${it[3] || ''}${e.s ? (it[3] ? ' · ' : '') + 'each side' : ''}</small></div><span class="t">${it[1]} s</span></summary><ul>${e.c.map((c) => `<li>${c}</li>`).join('')}</ul>${e.w ? `<p class="note">${e.w}</p>` : ''}</details>`;
+    const e = resolve(it[0], S.place, S.bar), tg = target(it, e);
+    return `<details><summary><div><b>${e.n}</b><small>${tg}${e.s && !/each/.test(tg) ? (tg ? ' · ' : '') + 'each side' : ''}</small></div><span class="t">${it[1]} s</span></summary><ul>${e.c.map((c) => `<li>${c}</li>`).join('')}</ul>${e.w ? `<p class="note">${e.w}</p>` : ''}</details>`;
   }).join('')}</div>`).join('');
   $('goBtn').textContent = `Start · ${Math.round(total / 60)} min`;
   $('voiceBtn').textContent = `Voice: ${S.voice ? 'on' : 'off'}`;
+  $('barBtn').textContent = `Pull-up bar: ${S.bar ? 'yes' : 'no'}`;
+  $('barHint').textContent = S.bar ? 'Home sessions use your pull-up bar for pull-ups, chin-ups and hanging raises.'
+    : 'Get a doorway pull-up bar: pull-ups and hanging work are central to calisthenics and fight grip. Until then, Home swaps them for dumbbell and band versions.';
 }
 
 $('week').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; renderHome(); } };
 $('place').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) { S.place = b.dataset.p; save(); renderHome(); } };
 $('dur').onclick = (e) => { const b = e.target.closest('[data-m]'); if (b) { S.dur = +b.dataset.m; save(); renderHome(); } };
 $('voiceBtn').onclick = () => { S.voice = !S.voice; save(); renderHome(); };
+$('barBtn').onclick = () => { S.bar = !S.bar; save(); renderHome(); };
 $('cycleBtn').onclick = () => { if (confirm('Restart the 4-week wave at week 1 (Build)?')) { S.start = dayKey(monday(new Date())); save(); renderHome(); } };
 
 // ---------- audio ----------
@@ -235,7 +281,7 @@ $('goBtn').onclick = () => {
   ac = ac || new (window.AudioContext || window.webkitAudioContext)();
   ac.resume();
   const ph = phase();
-  const r = build(DAYS[sel], S.place, S.dur, ph.i === 3);
+  const r = build(DAYS[sel], S.place, S.dur, ph.i === 3, S.bar);
   P = { ...r, day: DAYS[sel], i: 0, paused: false, end: 0, rem: 0, said: {} };
   $('pl').hidden = false;
   wake();
