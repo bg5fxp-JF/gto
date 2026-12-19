@@ -137,6 +137,9 @@ const LIB = {
   bridge: { n: 'Back bridge', c: ['Hands by your ears, push up into a bridge', 'Easier: glute bridge with arms overhead'], w: "The wrestler's bridge: spine flexibility and strength." },
 };
 
+// Demo photos (start + end frame) from free-exercise-db (public domain), stored in img/<folder>/0.jpg and 1.jpg.
+const IMG = { inchworm: 'Inchworm', wgs: 'Worlds_Greatest_Stretch', glBridge: 'Butt_Lift_Bridge', pullApart: 'Band_Pull_Apart', catCow: 'Cat_Stretch', tableRow: 'Inverted_Row', squatJump: 'Freehand_Jump_Squat', broadJump: 'Standing_Long_Jump', boxJump: 'Front_Box_Jump', skater: 'Lateral_Bound', lineHops: 'Lateral_Cone_Hops', plyoPush: 'Plyo_Push-up', dbPushPress: 'Double_Kettlebell_Push_Press', pullupX: 'Pullups', dbSnatch: 'One-Arm_Kettlebell_Snatch', kbSnatch: 'One-Arm_Kettlebell_Snatch', dbCleanPress: 'Dumbbell_Clean', kbCleanPress: 'One-Arm_Kettlebell_Clean', rotChop: 'Standing_Cable_Wood_Chop', gobletSquat: 'Goblet_Squat', pistol: 'Kettlebell_Pistol_Squat', backSquat: 'Barbell_Squat', dbRdl: 'Stiff-Legged_Dumbbell_Deadlift', deadlift: 'Barbell_Deadlift', slHipThrust: 'Single_Leg_Glute_Bridge', bulgarian: 'Split_Squat_with_Dumbbells', hipThrust: 'Barbell_Hip_Thrust', slRdl: 'Kettlebell_One-Legged_Deadlift', nordic: 'Natural_Glute_Ham_Raise', calfRaise: 'Standing_Dumbbell_Calf_Raise', floorPress: 'Dumbbell_Floor_Press', dips: 'Dips_-_Chest_Version', benchPress: 'Barbell_Bench_Press_-_Medium_Grip', fistPush: 'Pushups', dbOhp: 'Standing_Dumbbell_Press', dbRow: 'One-Arm_Dumbbell_Row', invRow: 'Inverted_Row', bandPulldown: 'Full_Range-Of-Motion_Lat_Pulldown', pullup: 'Pullups', renegade: 'Alternating_Renegade_Row', lateralRaise: 'Side_Lateral_Raise', dbCurl: 'Dumbbell_Bicep_Curl', chinup: 'Chin-Up', skull: 'Lying_Dumbbell_Tricep_Extension', benchDip: 'Bench_Dips', facePull: 'Face_Pull', scapPull: 'Scapular_Pull-Up', pullover: 'Straight-Arm_Dumbbell_Pullover', farmer: 'Farmers_Walk', hangKnee: 'Hanging_Leg_Raise', tgu: 'Kettlebell_Turkish_Get-Up_Lunge_style', neckIso: 'Isometric_Neck_Exercise_-_Front_And_Back', plank: 'Plank', sidePlank: 'Side_Bridge', pallof: 'Pallof_Press', deadbug: 'Dead_Bug', vups: 'Jackknife_Sit-Up', russianTwist: 'Russian_Twist', archHold: 'Superman', mtnClimber: 'Mountain_Climbers', childPose: 'Childs_Pose', neckStretch: 'Side_Neck_Stretch', hamBand: 'Hamstring_Stretch', straddle: 'The_Straddle' };
+
 const WU_LOWER = [['jointCircles', 60, 5], ['jacks', 40, 5], ['legSwings', 30, 5, '', 60], ['wgs', 30, 5], ['cossack', 40, 5], ['glBridge', 30, 5, '', 60], ['pogo', 20, 5, '', 60], ['ankleRock', 25, 5, '', 90]];
 const WU_UPPER = [['jointCircles', 60, 5], ['jacks', 40, 5], ['inchworm', 45, 5], ['pullApart', 40, 5], ['scapPush', 30, 5, '', 60], ['openBook', 30, 5, '', 60], ['bearCrawl', 30, 5, '', 60], ['shrimp', 30, 5, '', 90]];
 const WU_FIGHT = [['jointCircles', 60, 5], ['jacks', 40, 5], ['shrimp', 40, 5], ['wgs', 30, 5], ['bearCrawl', 30, 5, '', 60], ['shadowEasy', 60, 5, 'Loosen up', 60], ['legSwings', 25, 5, '', 90]];
@@ -280,7 +283,7 @@ function build(day, place, dur, deload, bar) {
         sides.forEach((sd, si) => {
           if (si) bt.push({ k: 'rest', d: 5, name: 'Switch sides', say: 'Switch sides.' });
           bt.push({
-            k: 'work', d, name: e.n, side: sd, target: tg, cues: e.c, w: e.w,
+            k: 'work', d, id: e.id, name: e.n, side: sd, target: tg, cues: e.c, w: e.w,
             letter, block: b.t, round: r, rounds: b.R,
             say: si ? 'Go.' : `${e.n}${sd ? ', left side' : ''}. ${tg === 'Hold' ? `Hold ${d} seconds` : spoken(tg) || d + ' seconds'}.`,
           });
@@ -308,4 +311,4 @@ function build(day, place, dur, deload, bar) {
   return { tl, blocks, total };
 }
 
-if (typeof module !== 'undefined') module.exports = { LIB, DAYS, PHASES, DURS, build, resolve, target };
+if (typeof module !== 'undefined') module.exports = { LIB, IMG, DAYS, PHASES, DURS, build, resolve, target };

@@ -57,6 +57,12 @@ summary small{display:block;color:var(--acc);font-size:13px;font-weight:600}
 summary .t{color:var(--mu);font-size:13px;white-space:nowrap}
 details ul{padding:0 14px 12px 32px;color:#d4d4d0;font-size:14px}
 details .note{padding:0 14px 12px;font-size:13px;color:var(--mu);font-style:italic}
+details .demo{margin:0 14px 10px}
+.demo{position:relative;aspect-ratio:850/569;border-radius:12px;overflow:hidden;background:#000}
+.demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.demo img+img{animation:flip 2.6s ease-in-out infinite}
+@keyframes flip{0%,30%{opacity:0}50%,80%{opacity:1}100%{opacity:0}}
+.vid{display:inline-block;margin:0 14px 12px;color:var(--acc);font-size:14px;font-weight:600;text-decoration:none}
 .how{margin-top:30px}
 .how summary{font-weight:700}
 .how div{padding:0 14px 14px;font-size:14px;color:#d4d4d0}
@@ -86,12 +92,15 @@ details .note{padding:0 14px 12px;font-size:13px;color:var(--mu);font-style:ital
 .ptop .r{margin-left:auto;text-align:right}
 .bar{height:4px;background:var(--card2);border-radius:4px;margin:12px 0 0;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
-.pm{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:0}
+.pm{flex:1;display:flex;flex-direction:column;text-align:center;min-height:0;overflow-y:auto}
+.pm>:first-child{margin-top:auto}.pm>:last-child{margin-bottom:auto}
+#pDemo .demo{width:min(100%,38vh);margin:10px auto 0}
+#pDemo .vid{margin:6px 0 0}
 .kind{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--acc);text-transform:uppercase}
 .pname{font-size:38px;line-height:1.05;margin-top:6px}
 .side{font-weight:700;color:var(--acc);margin-top:4px;min-height:1px}
 .tgt{color:var(--tx);font-weight:600;margin-top:6px;font-size:17px}
-.time{font-size:min(36vw,170px);line-height:1;color:var(--acc);margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.time{font-size:min(30vw,140px);line-height:1;color:var(--acc);margin:8px 0 6px;font-variant-numeric:tabular-nums}
 .cues{list-style:none;color:#cfcfcb;font-size:15px}
 .cues li{margin-top:4px}
 .pnote{color:var(--mu);font-size:13px;font-style:italic;margin-top:8px}
@@ -147,6 +156,7 @@ details .note{padding:0 14px 12px;font-size:13px;color:var(--mu);font-style:ital
     <div class="pname d" id="pName"></div>
     <div class="side" id="pSide"></div>
     <div class="tgt" id="pTgt"></div>
+    <div id="pDemo"></div>
     <div class="time d" id="pTime"></div>
     <ul class="cues" id="pCues"></ul>
     <p class="pnote" id="pNote"></p>
@@ -171,6 +181,8 @@ const dayKey = (dt) => { const z = new Date(dt); z.setMinutes(z.getMinutes() - z
 const monday = (dt) => { const z = new Date(dt); z.setHours(0, 0, 0, 0); z.setDate(z.getDate() - (z.getDay() + 6) % 7); return z; };
 const todayIdx = () => (new Date().getDay() + 6) % 7;
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const demo = (id, name, eager) => (IMG[id] ? `<div class="demo"><img src="img/${IMG[id]}/0.jpg" alt=""${eager ? '' : ' loading="lazy"'}><img src="img/${IMG[id]}/1.jpg" alt=""${eager ? '' : ' loading="lazy"'}></div>` : '')
+  + `<a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name + ' how to')}" target="_blank" rel="noopener">▶ Watch a video</a>`;
 
 const S = Object.assign({ place: 'home', dur: 60, voice: true, bar: false, start: dayKey(monday(new Date())), done: {}, goal: 79, weights: [[dayKey(new Date()), 70]] }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
@@ -230,7 +242,7 @@ function renderHome() {
   $('sess').innerHTML = `<span class="tag ${day.tag}">${day.tag} · ${day.d}${sel === todayIdx() ? ' · today' : ''}</span><h2 class="d">${day.name}</h2><p>${day.focus}</p><div class="phase"><b>${P.n} week.</b> ${P.tip}</div>`;
   $('blocks').innerHTML = blocks.map((b, bi) => `<div class="blk"><h3 class="d"><em>${String.fromCharCode(65 + bi)}</em>${b.t}<span>${b.R > 1 ? b.R + ' rounds' : ''}</span></h3><p>${b.sub || ''}</p>${b.items.map((it) => {
     const e = resolve(it[0], S.place, S.bar), tg = target(it, e);
-    return `<details><summary><div><b>${e.n}</b><small>${tg}${e.s && !/each/.test(tg) ? (tg ? ' · ' : '') + 'each side' : ''}</small></div><span class="t">${it[1]} s</span></summary><ul>${e.c.map((c) => `<li>${c}</li>`).join('')}</ul>${e.w ? `<p class="note">${e.w}</p>` : ''}</details>`;
+    return `<details><summary><div><b>${e.n}</b><small>${tg}${e.s && !/each/.test(tg) ? (tg ? ' · ' : '') + 'each side' : ''}</small></div><span class="t">${it[1]} s</span></summary>${demo(e.id, e.n)}<ul>${e.c.map((c) => `<li>${c}</li>`).join('')}</ul>${e.w ? `<p class="note">${e.w}</p>` : ''}</details>`;
   }).join('')}</div>`).join('');
   $('goBtn').textContent = `Start · ${Math.round(total / 60)} min`;
   $('voiceBtn').textContent = `Voice: ${S.voice ? 'on' : 'off'}`;
@@ -310,6 +322,7 @@ function renderPlayer() {
   $('pSide').textContent = x.k === 'prep' ? (x.sub || '') : show?.side || '';
   $('pTgt').textContent = x.k === 'prep' ? (x.rounds > 1 ? `${x.rounds} rounds` : '') : show?.target || '';
   $('pCues').innerHTML = x.k === 'prep' ? '' : (show?.cues || []).map((c) => `<li>${c}</li>`).join('');
+  $('pDemo').innerHTML = show ? demo(show.id, show.name, true) : '';
   $('pNote').textContent = x.k === 'work' ? x.w || '' : '';
   const nx = x.k === 'work' ? P.tl.slice(P.i + 1).find((y) => y.k === 'work') : null;
   $('pNext').innerHTML = x.k === 'work' ? (nx ? `Next: <b>${nx.name}</b>${nx.side ? ' · ' + nx.side : ''}` : 'Last one. Finish strong.') : x.k === 'prep' ? `First: <b>${show?.name || ''}</b>` : 'Get set up for this one.';
