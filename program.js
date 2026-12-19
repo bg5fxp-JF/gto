@@ -137,13 +137,13 @@ const LIB = {
   bridge: { n: 'Back bridge', c: ['Hands by your ears, push up into a bridge', 'Easier: glute bridge with arms overhead'], w: "The wrestler's bridge: spine flexibility and strength." },
 };
 
-const WU_LOWER = [['jointCircles', 60, 5], ['jacks', 40, 5], ['legSwings', 30, 5], ['wgs', 30, 5], ['cossack', 40, 5], ['glBridge', 30, 5], ['pogo', 20, 5, '', 60], ['ankleRock', 25, 5, '', 90]];
-const WU_UPPER = [['jointCircles', 60, 5], ['jacks', 40, 5], ['inchworm', 45, 5], ['pullApart', 40, 5], ['scapPush', 30, 5], ['openBook', 30, 5], ['bearCrawl', 30, 5, '', 60], ['shrimp', 30, 5, '', 90]];
-const WU_FIGHT = [['jointCircles', 60, 5], ['jacks', 40, 5], ['shrimp', 40, 5], ['wgs', 30, 5], ['bearCrawl', 30, 5], ['shadowEasy', 60, 5, 'Loosen up', 60], ['legSwings', 25, 5, '', 90]];
+const WU_LOWER = [['jointCircles', 60, 5], ['jacks', 40, 5], ['legSwings', 30, 5, '', 60], ['wgs', 30, 5], ['cossack', 40, 5], ['glBridge', 30, 5, '', 60], ['pogo', 20, 5, '', 60], ['ankleRock', 25, 5, '', 90]];
+const WU_UPPER = [['jointCircles', 60, 5], ['jacks', 40, 5], ['inchworm', 45, 5], ['pullApart', 40, 5], ['scapPush', 30, 5, '', 60], ['openBook', 30, 5, '', 60], ['bearCrawl', 30, 5, '', 60], ['shrimp', 30, 5, '', 90]];
+const WU_FIGHT = [['jointCircles', 60, 5], ['jacks', 40, 5], ['shrimp', 40, 5], ['wgs', 30, 5], ['bearCrawl', 30, 5, '', 60], ['shadowEasy', 60, 5, 'Loosen up', 60], ['legSwings', 25, 5, '', 90]];
 const WU_FLOW = [['jointCircles', 90, 5], ['catCow', 45, 5], ['hipCars', 30, 5], ['wgs', 30, 5], ['openBook', 30, 5, '', 60]];
-const CD_LOWER = [['breath', 60, 5], ['couch', 45, 5], ['pigeon', 45, 5], ['hamBand', 40, 5, '', 60], ['deepSquat', 60, 5, '', 90], ['childPose', 45, 0]];
-const CD_UPPER = [['breath', 60, 5], ['doorPec', 40, 5], ['threadNeedle', 30, 5], ['neckStretch', 30, 5, '', 60], ['spinalTwist', 40, 5, '', 90], ['childPose', 45, 0]];
-const CD_FULL = [['breath', 60, 5], ['couch', 45, 5], ['pigeon', 45, 5], ['doorPec', 30, 5, '', 60], ['spinalTwist', 30, 5, '', 90], ['childPose', 45, 0]];
+const CD_LOWER = [['breath', 60, 5], ['couch', 45, 5], ['pigeon', 45, 5, '', 60], ['hamBand', 40, 5, '', 60], ['deepSquat', 60, 5, '', 90], ['childPose', 45, 0]];
+const CD_UPPER = [['breath', 60, 5], ['doorPec', 40, 5], ['threadNeedle', 30, 5, '', 60], ['neckStretch', 30, 5, '', 60], ['spinalTwist', 40, 5, '', 90], ['childPose', 45, 0]];
+const CD_FULL = [['breath', 60, 5], ['couch', 45, 5], ['pigeon', 45, 5, '', 60], ['doorPec', 30, 5, '', 60], ['spinalTwist', 30, 5, '', 90], ['childPose', 45, 0]];
 const warm = (i) => ({ t: 'Warm-up', sub: 'Zaryadka: wake every joint up', r: [1, 1, 1], f: 1, i });
 const cool = (i) => ({ t: 'Cooldown', sub: 'Systema breathing and stretching', r: [1, 1, 1], f: 1, i });
 
@@ -154,7 +154,7 @@ const DAYS = [
     blocks: [
       warm(WU_LOWER),
       { t: 'Shock', sub: 'Explosive jumps. Full rest, every rep max effort', r: [2, 4, 6], rr: 60, i: [['squatJump', 20, 40, '5 max-height jumps'], ['skater', 30, 0, '3 each way, stick each landing']] },
-      { t: 'Strength', sub: 'Hypertrophy range: stop 2 reps before failure', r: [3, 5, 7], rr: 75, i: [['gobletSquat', 50, 45, '8–12 reps · 3 s down'], ['dbRdl', 50, 0, '8–12 reps · 3 s down']] },
+      { t: 'Strength', sub: 'Hypertrophy range: stop 2 reps before failure', r: [4, 5, 7], rr: 75, i: [['gobletSquat', 50, 45, '8–12 reps · 3 s down'], ['dbRdl', 50, 0, '8–12 reps · 3 s down']] },
       { t: 'Single leg', sub: 'Balance and leg drive, one side at a time', r: [0, 3, 5], rr: 45, i: [['bulgarian', 40, 20, '8–10 each leg'], ['hipThrust', 45, 0, '12–15 reps · 2 s squeeze']] },
       { t: 'Calves & feet', sub: 'Springs for sprinting and jumping', r: [0, 2, 3], rr: 30, i: [['calfRaise', 40, 20, '12–15 each leg · pause at top'], ['pogo', 20, 0, 'Fast and stiff']] },
       { t: 'Armour', sub: 'Injury-proofing for sprinting, cutting and landing', r: [1, 2, 4], rr: 30, i: [['nordic', 30, 20, '3–5 slow lowers'], ['copenhagen', 20, 20, 'Hold'], ['tibRaise', 30, 0, '15–20 reps']] },
@@ -167,7 +167,7 @@ const DAYS = [
       warm(WU_UPPER),
       { t: 'Skill', sub: 'Calisthenics practice while fresh. Never to failure', r: [1, 2, 3], rr: 30, i: [['handstand', 30, 30, 'Hold'], ['lsit', 20, 0, 'Hold']] },
       { t: 'Power', sub: 'Fast and crisp, stop before you slow down', r: [2, 3, 4], rr: 60, i: [['plyoPush', 20, 30, '5 explosive reps'], ['dbPushPress', 25, 0, '5 fast reps']] },
-      { t: 'Strength', sub: 'Stop 1–2 reps before failure', r: [3, 5, 6], rr: 60, i: [['pullup', 45, 45, '6–10 reps · 2 s down'], ['floorPress', 50, 0, '8–12 reps · pause at the bottom']] },
+      { t: 'Strength', sub: 'Stop 1–2 reps before failure', r: [4, 5, 6], rr: 60, i: [['pullup', 45, 45, '6–10 reps · 2 s down'], ['floorPress', 50, 0, '8–12 reps · pause at the bottom']] },
       { t: 'Builder', sub: 'Shoulders and lats', r: [0, 4, 5], rr: 45, i: [['dbOhp', 45, 30, '8–12 reps'], ['chinup', 45, 0, 'Max clean reps minus 2']] },
       { t: 'Pump', sub: 'Hypertrophy: chase the burn, short rests', r: [1, 3, 4], rr: 30, i: [['lateralRaise', 40, 15, '15–20 reps'], ['dbCurl', 40, 15, '10–12 reps'], ['skull', 40, 15, '10–12 reps'], ['facePull', 40, 0, '15–20 reps']] },
       { t: 'Engine', sub: 'Hard MMA rounds', r: [0, 0, 3], rr: 60, i: [['shadowMMA', 120, 0, 'Strikes, kicks, level changes']] },
@@ -207,7 +207,7 @@ const DAYS = [
       { t: 'Power', sub: 'Speed is the goal', r: [2, 3, 4], rr: 60, i: [['bandPunch', 20, 20, 'Max speed'], ['dbCleanPress', 25, 0, '4 each side, explosive']] },
       { t: 'Strength', sub: 'Stop 1–2 reps before failure', r: [3, 5, 6], rr: 60, i: [['dips', 45, 40, '8–12 reps · 3 s down'], ['chinup', 45, 0, '6–10 reps · 2 s down']] },
       { t: 'Builder', sub: 'Calisthenics hypertrophy', r: [0, 3, 5], rr: 45, i: [['pseudoPlanche', 40, 20, '6–10 reps'], ['tableRow', 45, 20, '10–15 reps'], ['archer', 30, 0, '5–6 each side']] },
-      { t: 'Pump', sub: 'Slow and controlled', r: [1, 2, 4], rr: 30, i: [['pullover', 40, 15, '12–15 reps'], ['fistPush', 50, 15, '4 reps: 5 s down, 5 s up'], ['facePull', 40, 0, '15–20 reps']] },
+      { t: 'Pump', sub: 'Slow and controlled', r: [1, 2, 3], rr: 30, i: [['lateralRaise', 40, 15, '15–20 reps'], ['pullover', 40, 15, '12–15 reps'], ['fistPush', 50, 15, '4 reps: 5 s down, 5 s up'], ['facePull', 40, 0, '15–20 reps']] },
       { t: 'Engine', sub: 'Hard MMA rounds', r: [0, 0, 2], rr: 60, i: [['shadowMMA', 120, 0, 'Strikes, kicks, level changes']] },
       { t: 'Fighter armour', sub: 'Neck and trunk', r: [1, 2, 3], rr: 20, i: [['neckIso', 40, 15], ['russianTwist', 30, 15, 'Controlled'], ['plank', 45, 0, 'Squeeze everything']] },
       cool(CD_UPPER),
@@ -218,7 +218,7 @@ const DAYS = [
     blocks: [
       warm(WU_FIGHT),
       { t: 'Fight rounds', sub: 'Hard rounds: strike, sprawl, get up', r: [2, 4, 6], rr: 60, i: [['shadowMMA', 120, 15, 'Strikes, kicks, level changes'], ['sprawl', 30, 15, '1 sprawl every 3 s'], ['techStand', 15, 0, 'Fast, guard up', 60]] },
-      { t: 'Up-downs & complex', sub: 'Work capacity', r: [2, 4, 6], rr: 60, i: [['dbComplex', 60, 45, '1 full complex, light'], ['upDowns', 30, 0, 'Drop every 5 s']] },
+      { t: 'Up-downs & complex', sub: 'Work capacity', r: [3, 4, 6], rr: 60, i: [['dbComplex', 60, 45, '1 full complex, light'], ['upDowns', 30, 0, 'Drop every 5 s']] },
       { t: 'Strength endurance', sub: 'Strong when tired', r: [0, 0, 3], rr: 60, i: [['gobletSquat', 40, 20, '15 reps'], ['renegade', 45, 30, '8 each arm'], ['farmer', 45, 0, 'Heaviest you can hold']] },
       { t: 'Tabata', sub: '20 s all out, 10 s rest', r: [4, 8, 8], rr: 10, i: [['burpee', 20, 10], ['mtnClimber', 20, 0]] },
       { t: 'Core', sub: 'Finish strong', r: [0, 3, 4], rr: 20, i: [['vups', 30, 15, 'Controlled'], ['sidePlank', 25, 15, 'Hold'], ['archHold', 30, 0, 'Hold']] },
